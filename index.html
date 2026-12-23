@@ -1617,21 +1617,57 @@ html,body{overflow-x:clip}
 .hx-wa{font-size:18px;min-height:58px;animation:hxpu 2.4s infinite}
 @keyframes hxpu{0%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 0 rgba(52,220,117,.55)}70%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 12px rgba(52,220,117,0)}100%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 0 rgba(52,220,117,0)}}
 .hx-call{background:linear-gradient(135deg,#34348f,var(--navy));color:#fff;min-height:58px;font-size:18px;box-shadow:0 8px 22px rgba(36,36,110,.5),inset 0 1px 0 rgba(255,255,255,.25)}
-.hx-pax{display:block;margin:14px auto 0;max-width:460px;text-align:left;color:#fff;text-decoration:none;border-radius:22px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(6,70,38,.92),rgba(2,42,21,.94));border:2px solid rgba(255,213,0,.75);box-shadow:0 0 0 4px rgba(255,213,0,.12),0 16px 34px rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
-.hx-pax:hover{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(255,213,0,.25),0 20px 40px rgba(0,0,0,.45)}
-.hx-pax:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.hx-pax-top{display:flex;gap:12px;align-items:center}
-.hx-pax-ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#2a1d00;background:radial-gradient(circle at 35% 30%,#fff3a6,var(--y) 50%,var(--gold));box-shadow:0 0 18px rgba(255,213,0,.45)}
-.hx-pax-ic svg{width:28px;height:28px;transform:rotate(45deg)}
-.hx-pax-t b{display:block;font-size:19px;line-height:1.25;color:var(--gold2)}
-.hx-pax-t small{display:block;font-size:13.5px;line-height:1.4;opacity:.88;margin-top:2px}
-.hx-pax-st{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin:14px 0 12px}
-.hx-pax-st>span{box-shadow:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,213,0,.3);border-radius:14px;padding:8px 10px;min-width:0}
-.hx-pax-st b{display:block;font-family:var(--hf);font-size:22px;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hx-pax-st .hx-pax-nx b{font-size:15px;line-height:1.35}
-.hx-pax-st small{font-size:12px;opacity:.8}
-.hx-pax-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:800;font-size:16.5px;color:#2a1d00;background:linear-gradient(135deg,#fff3a6,#ffd500 45%,#f4a900)}
-.hx-pax-go i{font-style:normal;transition:transform .2s}.hx-pax:hover .hx-pax-go i{transform:translateX(4px)}
+.hx-pax{position:relative;display:block;margin:16px auto 0;max-width:460px;text-align:left;color:#fff;text-decoration:none;border-radius:24px;padding:16px 16px 14px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 90% at 100% 0%,rgba(255,213,0,.18),transparent 55%),linear-gradient(160deg,#0a5a30 0%,#04391d 55%,#022a15 100%);
+ border:1.5px solid rgba(255,226,120,.85);box-shadow:0 0 0 5px rgba(255,213,0,.1),0 0 40px rgba(255,213,0,.18),0 18px 36px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.hx-pax:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,230,128,.16) 1px,transparent 1.2px);background-size:14px 14px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+.hx-pax:hover{transform:translateY(-3px);box-shadow:0 0 0 5px rgba(255,213,0,.2),0 0 50px rgba(255,213,0,.28),0 24px 44px rgba(0,0,0,.5)}
+.hx-pax:focus-visible{outline:3px solid var(--y);outline-offset:4px}
+.hp-shine{position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,240,170,.14),transparent);animation:hpsh 4.5s ease-in-out infinite}
+@keyframes hpsh{0%,55%{left:-60%}100%{left:130%}}
+.hp-head{position:relative;display:flex;align-items:center;gap:12px}
+.hp-ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#2a1d00;background:radial-gradient(circle at 35% 30%,#fff3a6,var(--y) 50%,var(--gold));box-shadow:0 0 0 3px rgba(255,213,0,.2),0 0 20px rgba(255,213,0,.5)}
+.hp-ic svg{width:27px;height:27px;transform:rotate(45deg)}
+.hp-tt{flex:1;min-width:0}
+.hp-tt b{display:block;font-size:19px;line-height:1.2;background:linear-gradient(180deg,#fff7c9,var(--y) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hp-tt small{display:block;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);margin-top:3px}
+.hp-live{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#c9ffd9;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.5);border-radius:999px;padding:4px 9px}
+.hp-live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:hplv 1.8s infinite}
+@keyframes hplv{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hp-route{position:relative;display:flex;align-items:flex-end;gap:8px;margin:16px 2px 4px}
+.hp-ap b{display:block;font-family:'Montserrat',var(--hf),sans-serif;font-size:21px;font-weight:800;letter-spacing:.5px;line-height:1}
+.hp-ap small{display:block;font-size:12px;color:rgba(255,255,255,.72);margin-top:4px}
+.hp-ap.r{text-align:right}.hp-ap.r b{font-size:17px}
+.hp-path{position:relative;flex:1;height:38px;align-self:center}
+.hp-arc{position:absolute;inset:0;width:100%;height:100%}
+.hp-plane{position:absolute;top:22px;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;color:var(--y);filter:drop-shadow(0 0 6px rgba(255,213,0,.8));animation:hpfly 5s linear infinite}
+.hp-plane svg{width:22px;height:22px;transform:rotate(var(--r,90deg))}
+@keyframes hpfly{
+ 0%{left:2%;top:32px;opacity:0;--r:65deg}8%{opacity:1}
+ 25%{left:25%;top:18px;--r:75deg}50%{left:50%;top:13px;--r:90deg}75%{left:75%;top:18px;--r:105deg}
+ 92%{opacity:1}100%{left:98%;top:32px;opacity:0;--r:115deg}}
+@property --r{syntax:"<angle>";inherits:true;initial-value:90deg}
+.hp-cut{position:relative;display:block;height:0;margin:14px -16px;border-top:2px dashed rgba(255,226,120,.38)}
+.hp-cut:before,.hp-cut:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#032816;box-shadow:inset 0 0 0 1.5px rgba(255,226,120,.6)}
+.hp-cut:before{left:-11px}.hp-cut:after{right:-11px}
+.hp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hp-stats>span{background:rgba(255,255,255,.07);border:1px solid rgba(255,213,0,.28);border-radius:14px;padding:9px 10px;text-align:center}
+.hp-stats b{display:block;font-family:var(--hf);font-size:24px;line-height:1.05;color:#fff}
+.hp-stats small{display:block;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.75);margin-top:2px}
+.hp-groups{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.hp-g{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)}
+.hp-g .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#2a1d00;background:linear-gradient(135deg,#fff3a6,var(--gold))}
+.hp-g .t{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-g .c{flex:none;font-size:12px;font-weight:800;color:var(--gold2);background:rgba(255,213,0,.12);border:1px solid rgba(255,213,0,.35);border-radius:999px;padding:2px 9px}
+.hp-g .c.z{color:rgba(255,255,255,.6);background:transparent;border-color:rgba(255,255,255,.18)}
+.hp-more{font-size:12.5px;color:rgba(255,255,255,.7);text-align:center}
+.hp-sk{display:block;height:38px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:hpsk 1.2s linear infinite}
+@keyframes hpsk{to{background-position:-200% 0}}
+.hp-go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:16px;font-weight:800;font-size:17px;color:#2a1d00;background:linear-gradient(135deg,#fff3a6,#ffd500 45%,#f4a900);box-shadow:0 0 0 2px rgba(255,240,170,.6),0 8px 20px rgba(244,169,0,.35)}
+.hp-go i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(42,29,0,.12);transition:transform .25s}
+.hx-pax:hover .hp-go i{transform:translateX(4px)}
+@media(max-width:370px){.hp-tt b{font-size:17px}.hp-ap b{font-size:18px}.hp-ap.r b{font-size:15px}.hp-stats b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.hp-shine,.hp-plane,.hp-live i,.hp-sk{animation:none!important}.hp-plane{left:50%;top:13px}}
 .hx-vid{display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:460px;text-align:left;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,213,0,.45);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hx-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--r);box-shadow:0 0 0 6px rgba(227,25,31,.25);animation:hxpr 2s infinite}
 @keyframes hxpr{50%{box-shadow:0 0 0 11px rgba(227,25,31,0)}}
@@ -2253,15 +2289,26 @@ html,body{overflow-x:clip}
         <span class="hx-pl"><small data-en="15-day Umrah package">১৫ দিনের ওমরাহ প্যাকেজ</small><b data-en="Starting from">শুরু মাত্র</b></span>
         <span class="hx-pr"><b data-en="৳1,35,000">৳১,৩৫,০০০</b><small data-en="per person · see what's included →">জনপ্রতি · কী কী পাবেন দেখুন →</small></span>
       </a>
-      <a class="hx-pax" href="passenger-list.html" id="hxPax">
-        <span class="hx-pax-top"><span class="hx-pax-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
-          <span class="hx-pax-t"><b data-en="Group flights &amp; passenger list">গ্রুপ ফ্লাইট ও যাত্রী তালিকা</b><small data-en="Flight times, names and serials of every group, always up to date">প্রতিটি গ্রুপের ফ্লাইটের সময়, যাত্রীদের নাম ও সিরিয়াল, সবসময় আপডেট</small></span></span>
-        <span class="hx-pax-st">
+      <a class="hx-pax" href="passenger-list.html" id="hxPax" aria-label="গ্রুপ ফ্লাইট ও যাত্রী তালিকা দেখুন">
+        <span class="hp-shine" aria-hidden="true"></span>
+        <span class="hp-head">
+          <span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+          <span class="hp-tt"><b data-en="Group flights &amp; passenger list">গ্রুপ ফ্লাইট ও যাত্রী তালিকা</b><small data-en="Flight times, names &amp; serials — always up to date">ফ্লাইটের সময়, নাম ও সিরিয়াল — সবসময় আপডেট</small></span>
+          <span class="hp-live"><i></i><span data-en="LIVE">লাইভ</span></span>
+        </span>
+        <span class="hp-route" aria-hidden="true">
+          <span class="hp-ap"><b>CGP</b><small data-en="Chattogram">চট্টগ্রাম</small></span>
+          <span class="hp-path"><svg class="hp-arc" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M4 34 Q100 -6 196 34" fill="none" stroke="url(#hpg)" stroke-width="2.4" stroke-dasharray="6 6"/><defs><linearGradient id="hpg" x1="0" x2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f4a900"/></linearGradient></defs></svg><span class="hp-plane"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></span>
+          <span class="hp-ap r"><b>MED · JED</b><small data-en="Madinah · Jeddah">মদিনা · জেদ্দা</small></span>
+        </span>
+        <span class="hp-cut" aria-hidden="true"></span>
+        <span class="hp-stats">
           <span><b id="hxPaxG">–</b><small data-en="Groups">গ্রুপ</small></span>
           <span><b id="hxPaxP">–</b><small data-en="Passengers">যাত্রী</small></span>
-          <span class="hx-pax-nx"><b id="hxPaxN">…</b><small data-en="Latest group">সর্বশেষ গ্রুপ</small></span>
+          <span><b id="hxPaxB">–</b><small data-en="Biggest group">সবচেয়ে বড় গ্রুপ</small></span>
         </span>
-        <span class="hx-pax-go"><span data-en="Open the passenger list">যাত্রী তালিকা দেখুন</span> <i aria-hidden="true">→</i></span>
+        <span class="hp-groups" id="hxPaxL"><span class="hp-sk"></span><span class="hp-sk"></span><span class="hp-sk"></span></span>
+        <span class="hp-go"><span data-en="See the full passenger list">পুরো যাত্রী তালিকা দেখুন</span><i aria-hidden="true">→</i></span>
       </a>
       <div class="hx-btns">
         <a class="btn btn-wa hx-wa" data-t="hero" href="https://wa.me/8801819081457?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%B9%E0%A6%9C%E0%A7%8D%E0%A6%9C%2F%E0%A6%93%E0%A6%AE%E0%A6%B0%E0%A6%BE%E0%A6%B9%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
@@ -3580,16 +3627,25 @@ html,body{overflow-x:clip}
 /* live figures for the passenger-list card (same database as passenger-list.html) */
 (function(){
  var SB='https://vkfntlxkzihgcnodfdym.supabase.co/rest/v1/',K='sb_publishable_bffpV5p96t5zn_WkXV0pew_PHU414-A';
- var H={apikey:K,Authorization:'Bearer '+K};
- var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+ var H={apikey:K,Authorization:'Bearer '+K},data=null;
+ var isEn=function(){return document.documentElement.lang==='en'};
+ var num=function(n){return isEn()?String(n):String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+ var esc=function(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
  function get(q){return fetch(SB+q,{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ function countUp(el,to){var t0=null;function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/700);el.textContent=num(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+ function render(anim){
+  if(!data)return;var g=data.g,c=data.c,tot=0,big=0;
+  g.forEach(function(x){var n=c[x.id]||0;tot+=n;if(n>big)big=n});
+  var G=document.getElementById('hxPaxG'),P=document.getElementById('hxPaxP'),B=document.getElementById('hxPaxB');
+  if(anim){countUp(G,g.length);countUp(P,tot);countUp(B,big)}else{G.textContent=num(g.length);P.textContent=num(tot);B.textContent=num(big)}
+  var show=g.slice(0,3),L=document.getElementById('hxPaxL');
+  L.innerHTML=show.map(function(x,i){var n=c[x.id]||0;return '<span class="hp-g"><span class="n">'+num(i+1)+'</span><span class="t">'+esc(x.name.replace(/\s+/g,' ').trim()||'—')+'</span><span class="c'+(n?'':' z')+'">'+num(n)+(isEn()?' pax':' জন')+'</span></span>'}).join('')+
+   (g.length>3?'<span class="hp-more">'+(isEn()?'+ '+(g.length-3)+' more groups':'আরও '+num(g.length-3)+'টি গ্রুপ')+'</span>':'');
+ }
  Promise.all([get('groups?select=id,name,created_at&order=created_at.asc'),get('passengers?select=group_id&name=neq.')]).then(function(r){
-  var g=r[0],p=r[1],en=document.documentElement.lang==='en';
-  document.getElementById('hxPaxG').textContent=en?g.length:bn(g.length);
-  document.getElementById('hxPaxP').textContent=en?p.length:bn(p.length);
-  var nx=g.length?g[g.length-1]:null;
-  document.getElementById('hxPaxN').textContent=nx?nx.name.replace(/\s+/g,' ').trim():'—';
- }).catch(function(){document.getElementById('hxPaxN').textContent='—'});
+  var c={};r[1].forEach(function(p){c[p.group_id]=(c[p.group_id]||0)+1});data={g:r[0],c:c};render(true);
+ }).catch(function(){document.getElementById('hxPaxL').innerHTML=''});
+ new MutationObserver(function(){render(false)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
