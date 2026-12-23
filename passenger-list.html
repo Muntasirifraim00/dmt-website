@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Copied from Muntasirifraim00/chittagongtravelagency public/passenger-list.html (commit bef8e24). Same database: changes here and there show in both places. -->
+<!-- Copied from Muntasirifraim00/chittagongtravelagency public/passenger-list.html (commit 165d024). Same database: changes here and there show in both places. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,6 +19,122 @@ button.red{border-color:var(--warn);color:var(--warn)}
 button.redfill{background:var(--warn);border-color:var(--warn);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- compact mode (phones): extras folded behind "details" buttons ---------- */
+.cx-btn{display:none}
+@media(max-width:700px){
+ .cx-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border-radius:14px;text-align:left;font:inherit;cursor:pointer}
+ .cx-btn .cx-t{flex:1;min-width:0}.cx-btn b{display:block;font-size:14.5px;line-height:1.25}.cx-btn small{display:block;font-size:12px;opacity:.75;font-weight:600}
+ .cx-ch{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition:transform .25s}
+ .cx-ch:before{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+ [aria-expanded="true"]>.cx-ch{transform:rotate(180deg)}
+ /* groups strip */
+ .groups{padding:12px 14px 12px}
+ .ghead{margin-bottom:8px}.ghead h2,.gtitles h2{font-size:19px!important;line-height:1.2}
+ .ghint,.gpager,#gnow{display:none!important}
+ .gmonths{margin-bottom:8px}.gmonths button{min-height:34px;padding:0 12px;font-size:13px}
+ .groups:not(.gx-full) .gcard{min-height:0;padding:10px;gap:10px;border-radius:15px}
+ .groups:not(.gx-full) .gcard .groute,.groups:not(.gx-full) .gcard .gcta,.groups:not(.gx-full) .gcard .gpax+*{display:none}
+ .groups:not(.gx-full) .gcard .gdate{min-width:54px;padding:6px 4px;border-radius:12px}
+ .groups:not(.gx-full) .gcard .gdate b{font-size:22px}
+ .groups:not(.gx-full) .gcard .gtitle{font-size:13.5px;-webkit-line-clamp:2}
+ .grp-x{margin-top:8px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);min-height:38px}
+ .grp-x b{font-size:13px}
+ .groups.gx-full .ghint,.groups.gx-full .gpager{display:flex!important}
+ /* hero */
+ .hero .in{padding-top:14px!important;padding-bottom:12px!important;gap:12px!important}
+ .hero .wm{display:none}
+ .hero{padding-bottom:0!important}
+ section.plist{margin-top:14px!important}
+ .hero #hlead{display:none}
+ .hero h1{font-size:clamp(26px,8vw,34px)!important;margin:6px 0 0!important}
+ .hero .pill{margin:0!important}
+ .hero .facts{margin-top:10px!important;gap:6px!important}
+ .hero .facts>*{padding:7px 8px!important;border-radius:12px!important}
+ .hero .facts>* svg,.hero .facts>* .ic{width:22px!important;height:22px!important}
+ .hero-x{margin:0 14px 14px;width:calc(100% - 28px);color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(244,183,64,.6);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ .hero-x .cx-ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#2a1d00;background:linear-gradient(135deg,#ffe29a,#f4b740);font-size:17px}
+ .hero-x .cx-ch{background:rgba(255,255,255,.12)}
+ body:not(.fx-open) #pass,body:not(.fx-open) #tripWrap{display:none}
+ body.fx-open #tripWrap .trips{margin-top:14px}
+ /* manifest card */
+ .pl-hero{padding:14px 14px 12px;border-radius:22px}
+ .pl-hero h2{font-size:22px!important}
+ .pl-hero .pl-hsub{font-size:12.5px}
+ .pl-hero .pl-route,.pl-hero svg.pl-rsvg,.pl-hero .pl-rt{display:none}
+ .pl-hero .pl-stats{display:grid!important;grid-template-columns:86px 1fr;gap:10px;align-items:center;margin-top:10px}
+ .pl-hero .pl-ring{width:86px!important;height:86px!important}
+ .pl-hero .pl-ring .in b{font-size:24px!important}.pl-hero .pl-ring .in small{font-size:7.5px!important;letter-spacing:0!important;white-space:nowrap}
+ .pl-hero .pl-sgrid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+ .pl-hero .pl-sbox{display:block!important;padding:7px 8px!important;border-radius:12px!important}
+ .pl-hero .pl-sbox small{font-size:9.5px!important;letter-spacing:.03em}.pl-hero .pl-sbox b{display:block;font-size:20px!important;margin-top:2px}
+ .pl-hero .pl-split{grid-column:1/-1}
+ .pl-hero .pl-board{padding:5px 9px!important}.pl-hero .pl-board b{font-size:14px!important}
+ /* seat map: folded */
+ .pl-panel{padding:4px 14px!important;margin-top:10px!important}
+ .pl-smx{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+ .pl-smx h3{margin:0}
+ #plTop:not(.sm-open) .pl-panel .pl-smwrap,#plTop:not(.sm-open) .pl-panel .pl-legend{display:none}
+ #plTop.sm-open .pl-panel{padding:12px 12px 14px!important}
+}
+@media(min-width:701px){.pl-smx{all:unset}.pl-smx .cx-ch{display:none}}
+
+/* ---------- phone passenger rows: slim boarding-pass rows ---------- */
+@media(max-width:640px){
+ .plx .pl-list{gap:8px;perspective:none}
+ .plx .pl-c{transform:translateY(14px)}
+ .plx .pl-c.in{transform:none}
+ .plx .pl-card{border-radius:18px;box-shadow:0 1px 0 #e3ebf5,0 6px 16px rgba(11,36,71,.07);background:linear-gradient(180deg,#fff,#fbfdff)}
+ .plx .pl-card::before{border-radius:18px}
+ .plx .pl-glare,.plx .pl-av,.plx .pl-bars,.plx .pl-stub small,.plx .pl-row::before{display:none}
+ .plx .pl-row{display:grid;grid-template-columns:52px minmax(0,1fr) 28px;align-items:center;gap:12px;padding:10px 12px 10px 10px}
+ /* seat badge (reuses the stub) */
+ .plx .pl-stub{order:-1;grid-column:1;grid-row:1;width:52px;height:52px;margin:0;border:0;border-radius:15px;align-self:center;justify-content:center;overflow:visible;
+  background:linear-gradient(145deg,#5aa9ff,#1f6feb 60%,#19376d);box-shadow:0 6px 14px rgba(31,111,235,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+ .plx .pl-stub::before,.plx .pl-stub::after{display:none}
+ .plx .pl-stub b{font-size:21px;color:#fff;-webkit-text-fill-color:#fff;background:none;letter-spacing:-.02em}
+ .plx .pl-c.f .pl-stub b{background:none!important;-webkit-text-fill-color:#fff;color:#fff}
+ .plx .pl-c.f .pl-stub{background:linear-gradient(145deg,#ffc477,#ff8a1f 60%,#c2410c);box-shadow:0 6px 14px rgba(255,138,31,.34),inset 0 1px 0 rgba(255,255,255,.4)}
+ .plx .pl-c .pl-stub:after{content:"";display:block;position:absolute;left:auto;top:auto;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--green1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 0 0 2.5px #fff}
+ .plx .pl-c.empty .pl-stub{background:#fff;box-shadow:inset 0 0 0 2px #c8d6e8}
+ .plx .pl-c.empty .pl-stub b{color:#8aa3c4;-webkit-text-fill-color:#8aa3c4}
+ .plx .pl-c.empty .pl-stub:after{display:none}
+ .plx .pl-body{grid-column:2;gap:5px}
+ .plx .pl-c .bnm{font-size:16.5px;line-height:1.22;letter-spacing:.005em}
+ .plx .pl-c .bnm small{font-size:10px;vertical-align:.15em;padding:2px 6px;margin-right:6px}
+ .plx .pl-meta{gap:6px}
+ .plx .pl-pp{height:32px;gap:7px;padding:0 4px 0 9px;border-radius:10px;border-width:1px}
+ .plx .pl-pp em{display:none}
+ .plx .pl-pp code{font-size:14.5px;letter-spacing:.05em}
+ .plx .pl-cp{width:26px;height:26px;border-radius:8px}.plx .pl-cp svg{width:14px;height:14px}
+ .plx .pl-tag{display:none}
+ .plx .pl-tag.child{display:inline-flex;height:24px;padding:0 8px;font-size:11px}
+ .plx .pl-chev{display:grid!important;grid-column:3;grid-row:1;width:28px;height:28px}
+ .plx .pl-body{grid-row:1}
+ .plx .pl-stub{grid-row:1}
+ .plx .pl-eav{display:none}
+ .plx .pl-c.empty .pl-row{grid-template-columns:52px minmax(0,1fr)}
+ .plx .pl-c.empty .bnm{font-size:15px}
+ .plx .pl-hint{font-size:12.5px}
+ .plx .pl-fill{height:34px;padding:0 12px;font-size:13px}
+ /* opened details */
+ .plx .pl-det{grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 12px 12px;padding:10px 12px;border-radius:14px}
+ .plx .pl-det small{font-size:9.5px}.plx .pl-det b{font-size:13.5px}
+ /* list view (compact) */
+ .plx.pl-compact .pl-row{grid-template-columns:40px minmax(0,1fr) 24px;padding:7px 10px 7px 8px;gap:10px}
+ .plx.pl-compact .pl-stub{width:40px;height:40px;border-radius:12px}
+ .plx.pl-compact .pl-stub b{font-size:16px}
+ .plx.pl-compact .pl-stub:after{width:12px;height:12px;background-size:8px;right:-3px;bottom:-3px;left:auto;top:auto}
+ .plx.pl-compact .pl-body{flex-direction:column;align-items:flex-start;gap:3px}
+ .plx.pl-compact .bnm{font-size:14.5px}
+ .plx.pl-compact .pl-pp{height:26px;background:none;border:0;padding:0}
+ .plx.pl-compact .pl-pp code{font-size:12.5px;color:var(--muted)}
+ .plx.pl-compact .pl-cp{display:none}
+ .plx.pl-compact .pl-chev{width:24px;height:24px}
+ /* tools bar */
+ .plx .pl-tools{padding:10px;border-radius:18px}
+ .plx .pl-tools .search input{min-height:46px;font-size:15.5px}
+}
 </style>
 <style>.dmt-home{position:fixed;left:12px;bottom:12px;z-index:60;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#0b5d2e;color:#fff;font:700 14px "Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);border:2px solid #f4a900}.dmt-home:focus-visible{outline:3px solid #ffd500;outline-offset:2px}@media print{.dmt-home{display:none}}</style>
 </head>
@@ -39,6 +155,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="glist" id="glist" role="group" aria-label="Select a group"></div>
       <button type="button" class="gedge r" id="gEdgeR" aria-label="More groups" tabindex="-1"><span>More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
+    <button type="button" class="cx-btn grp-x" id="grpX" aria-expanded="false"><span class="cx-t"><b>Show full group cards</b></span><span class="cx-ch" aria-hidden="true"></span></button>
     <div class="gpager"><button type="button" class="pg" id="gPgL" aria-label="Previous group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="gdots" id="gdots" aria-hidden="true"></div><span class="gcount" id="gcount"></span><button type="button" class="pg" id="gPgR" aria-label="Next group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
 </section>
@@ -156,6 +273,7 @@ body.admin .adm{display:flex}
     </div>
     <div class="pass" id="pass" aria-label="Trip summary"></div>
   </div>
+  <button type="button" class="cx-btn hero-x" id="heroX" aria-expanded="false" aria-controls="pass tripWrap"><span class="cx-ic" aria-hidden="true">✈</span><span class="cx-t"><b>Flight details</b><small>Times, stops and the full timeline</small></span><span class="cx-ch" aria-hidden="true"></span></button>
 </header>
 
 <style>
@@ -226,7 +344,7 @@ body.admin .tsum,body.admin .ttog{display:none}
 @media(max-width:600px){.th{padding:12px 16px;gap:8px}.th h2{font-size:17px}.th .meta{font-size:12px}.th .meta b{display:inline;font-size:13px;margin-right:6px}.tsum{padding:10px 14px 2px}.tn b{font-size:18px}.ttog{width:calc(100% - 28px);margin:8px 14px 12px}.trips{gap:14px}}
 @media(max-width:480px){.it{grid-template-columns:62px 28px minmax(0,1fr)}.it .t b{font-size:17px}.it .p b{font-size:16px}.th{flex-wrap:wrap}.th .meta{text-align:left;flex-basis:100%}}
 </style>
-<main class="wrap">
+<main class="wrap" id="tripWrap">
   <section class="trips" id="trips" aria-label="Flight details"></section>
 </main>
 
@@ -1157,7 +1275,7 @@ function plHero(){
    <div class="pl-sgrid"><div class="pl-sbox m"><small><i></i>MALE</small><b data-plc="${m}">0</b></div><div class="pl-sbox f"><small><i></i>FEMALE</small><b data-plc="${f}">0</b></div><div class="pl-sbox o"><small><i></i>SEATS OPEN</small><b data-plc="${open}">0</b></div>
     <div class="pl-split"><span class="m" data-plw="${P.length?m/P.length*100:0}"></span><span class="f" data-plw="${P.length?f/P.length*100:0}"></span><span class="o" data-plw="${P.length?open/P.length*100:0}"></span></div></div>
   </div></section>
-  ${P.length?`<section class="pl-panel"><div class="pl-ptitle"><h3>Seat map</h3><div class="pl-legend"><span><i class="m"></i>Male</span><span><i class="f"></i>Female</span><span><i class="e"></i>Open</span><span class="lc"><i class="c"></i>Child</span></div></div>
+  ${P.length?`<section class="pl-panel"><div class="pl-ptitle"><button type="button" class="pl-smx" data-smx aria-expanded="false"><h3>Seat map</h3><span class="cx-ch" aria-hidden="true"></span></button><div class="pl-legend"><span><i class="m"></i>Male</span><span><i class="f"></i>Female</span><span><i class="e"></i>Open</span><span class="lc"><i class="c"></i>Child</span></div></div>
   <div class="pl-smwrap"><div class="pl-pwrap"><svg class="pl-wing" viewBox="0 0 400 76" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="plWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eef9"/><stop offset="1" stop-color="#c9d8ea"/></linearGradient></defs><path d="M200 8 L4 56 Q0 58 2 62 L8 66 L200 34Z" fill="url(#plWg)"/><path d="M200 8 L396 56 Q400 58 398 62 L392 66 L200 34Z" fill="url(#plWg)"/></svg><div class="pl-plane"><svg class="pl-nose" viewBox="0 0 80 16" aria-hidden="true"><path d="M8 14 Q14 3 38 2 L38 13 Z" fill="#1e3a8a" opacity=".85"/><path d="M72 14 Q66 3 42 2 L42 13 Z" fill="#1e3a8a" opacity=".85"/><path d="M14 11 Q19 5 33 4" stroke="#9cc3f5" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="pl-cols" aria-hidden="true"><span>A</span><span>B</span><span></span><span>C</span><span>D</span><span>E</span></div><i class="pl-win l"></i><i class="pl-win r"></i><div class="pl-seats" id="plSeats">${seats}</div></div></div>
    <div class="pl-facts"><div><small>NEXT OPEN</small><b>${free.length?'Seat '+(free[0]+1):'Full'}</b></div><div><small>CHILDREN</small><b>${named.filter(p=>p.pax_type==='CHILD').length}</b></div><div><small>BAGGAGE</small><b>${esc(bag)}</b></div><p>Tap any seat to jump to that passenger.</p></div></div></section>`:''}`;
  plCountdown();
@@ -2202,6 +2320,18 @@ A('demoBtn').onclick=aRunDemo;A('capX').onclick=aEndDemo;
 load();
 if(PASS)openAdmin();
 }
+
+/* ---------- compact mode toggles ---------- */
+(function(){
+ const tog=(btn,on)=>btn&&btn.setAttribute('aria-expanded',on?'true':'false');
+ const hx=document.getElementById('heroX');
+ hx&&hx.addEventListener('click',()=>{const on=!document.body.classList.toggle('fx-open')?false:true;tog(hx,on);hx.querySelector('b').textContent=on?'Hide flight details':'Flight details'});
+ const gx=document.getElementById('grpX'),gs=document.querySelector('section.groups');
+ gx&&gx.addEventListener('click',()=>{const on=gs.classList.toggle('gx-full');tog(gx,on);gx.querySelector('b').textContent=on?'Show compact group cards':'Show full group cards'});
+ const top=document.getElementById('plTop');
+ top&&top.addEventListener('click',e=>{const b=e.target.closest('[data-smx]');if(!b)return;const on=top.classList.toggle('sm-open');tog(b,on)});
+ new MutationObserver(()=>{const b=top.querySelector('[data-smx]');if(b)tog(b,top.classList.contains('sm-open'))}).observe(top,{childList:true});
+})();
 </script>
 </body>
 </html>
