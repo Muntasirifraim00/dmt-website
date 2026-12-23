@@ -1617,6 +1617,21 @@ html,body{overflow-x:clip}
 .hx-wa{font-size:18px;min-height:58px;animation:hxpu 2.4s infinite}
 @keyframes hxpu{0%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 0 rgba(52,220,117,.55)}70%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 12px rgba(52,220,117,0)}100%{box-shadow:0 8px 22px rgba(19,153,74,.45),0 0 0 0 rgba(52,220,117,0)}}
 .hx-call{background:linear-gradient(135deg,#34348f,var(--navy));color:#fff;min-height:58px;font-size:18px;box-shadow:0 8px 22px rgba(36,36,110,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.hx-pax{display:block;margin:14px auto 0;max-width:460px;text-align:left;color:#fff;text-decoration:none;border-radius:22px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(6,70,38,.92),rgba(2,42,21,.94));border:2px solid rgba(255,213,0,.75);box-shadow:0 0 0 4px rgba(255,213,0,.12),0 16px 34px rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
+.hx-pax:hover{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(255,213,0,.25),0 20px 40px rgba(0,0,0,.45)}
+.hx-pax:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.hx-pax-top{display:flex;gap:12px;align-items:center}
+.hx-pax-ic{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#2a1d00;background:radial-gradient(circle at 35% 30%,#fff3a6,var(--y) 50%,var(--gold));box-shadow:0 0 18px rgba(255,213,0,.45)}
+.hx-pax-ic svg{width:28px;height:28px;transform:rotate(45deg)}
+.hx-pax-t b{display:block;font-size:19px;line-height:1.25;color:var(--gold2)}
+.hx-pax-t small{display:block;font-size:13.5px;line-height:1.4;opacity:.88;margin-top:2px}
+.hx-pax-st{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin:14px 0 12px}
+.hx-pax-st>span{box-shadow:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,213,0,.3);border-radius:14px;padding:8px 10px;min-width:0}
+.hx-pax-st b{display:block;font-family:var(--hf);font-size:22px;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-pax-st .hx-pax-nx b{font-size:15px;line-height:1.35}
+.hx-pax-st small{font-size:12px;opacity:.8}
+.hx-pax-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:800;font-size:16.5px;color:#2a1d00;background:linear-gradient(135deg,#fff3a6,#ffd500 45%,#f4a900)}
+.hx-pax-go i{font-style:normal;transition:transform .2s}.hx-pax:hover .hx-pax-go i{transform:translateX(4px)}
 .hx-vid{display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:460px;text-align:left;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,213,0,.45);border-radius:18px;padding:10px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hx-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--r);box-shadow:0 0 0 6px rgba(227,25,31,.25);animation:hxpr 2s infinite}
 @keyframes hxpr{50%{box-shadow:0 0 0 11px rgba(227,25,31,0)}}
@@ -1641,7 +1656,7 @@ html,body{overflow-x:clip}
   .hx-bism{text-align:left;font-size:28px}
   .hx-h{font-size:64px;margin-left:0;max-width:640px}
   .hx-lead{margin-left:0;font-size:20px;max-width:560px}
-  .hx-chips,.hx-price,.hx-btns,.hx-vid,.hx-stats{margin-left:0;max-width:560px}
+  .hx-chips,.hx-price,.hx-pax,.hx-btns,.hx-vid,.hx-stats{margin-left:0;max-width:560px}
   .hx-chips{max-width:560px}
   .hx-side{display:block;position:relative;height:560px}
   .hx-c{position:absolute;margin:0;width:230px;aspect-ratio:9/14;border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,213,0,.75),0 0 40px rgba(255,213,0,.25),0 24px 50px rgba(0,0,0,.5)}
@@ -2237,6 +2252,16 @@ html,body{overflow-x:clip}
       <a class="hx-price" href="#packages">
         <span class="hx-pl"><small data-en="15-day Umrah package">১৫ দিনের ওমরাহ প্যাকেজ</small><b data-en="Starting from">শুরু মাত্র</b></span>
         <span class="hx-pr"><b data-en="৳1,35,000">৳১,৩৫,০০০</b><small data-en="per person · see what's included →">জনপ্রতি · কী কী পাবেন দেখুন →</small></span>
+      </a>
+      <a class="hx-pax" href="passenger-list.html" id="hxPax">
+        <span class="hx-pax-top"><span class="hx-pax-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+          <span class="hx-pax-t"><b data-en="Group flights &amp; passenger list">গ্রুপ ফ্লাইট ও যাত্রী তালিকা</b><small data-en="Flight times, names and serials of every group, always up to date">প্রতিটি গ্রুপের ফ্লাইটের সময়, যাত্রীদের নাম ও সিরিয়াল, সবসময় আপডেট</small></span></span>
+        <span class="hx-pax-st">
+          <span><b id="hxPaxG">–</b><small data-en="Groups">গ্রুপ</small></span>
+          <span><b id="hxPaxP">–</b><small data-en="Passengers">যাত্রী</small></span>
+          <span class="hx-pax-nx"><b id="hxPaxN">…</b><small data-en="Latest group">সর্বশেষ গ্রুপ</small></span>
+        </span>
+        <span class="hx-pax-go"><span data-en="Open the passenger list">যাত্রী তালিকা দেখুন</span> <i aria-hidden="true">→</i></span>
       </a>
       <div class="hx-btns">
         <a class="btn btn-wa hx-wa" data-t="hero" href="https://wa.me/8801819081457?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%B9%E0%A6%9C%E0%A7%8D%E0%A6%9C%2F%E0%A6%93%E0%A6%AE%E0%A6%B0%E0%A6%BE%E0%A6%B9%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"><svg class="i"><use href="#wa"/></svg><span>WhatsApp</span></a>
@@ -3549,6 +3574,22 @@ html,body{overflow-x:clip}
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.05});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('on')});
+})();
+</script>
+<script>
+/* live figures for the passenger-list card (same database as passenger-list.html) */
+(function(){
+ var SB='https://vkfntlxkzihgcnodfdym.supabase.co/rest/v1/',K='sb_publishable_bffpV5p96t5zn_WkXV0pew_PHU414-A';
+ var H={apikey:K,Authorization:'Bearer '+K};
+ var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+ function get(q){return fetch(SB+q,{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ Promise.all([get('groups?select=id,name,created_at&order=created_at.asc'),get('passengers?select=group_id&name=neq.')]).then(function(r){
+  var g=r[0],p=r[1],en=document.documentElement.lang==='en';
+  document.getElementById('hxPaxG').textContent=en?g.length:bn(g.length);
+  document.getElementById('hxPaxP').textContent=en?p.length:bn(p.length);
+  var nx=g.length?g[g.length-1]:null;
+  document.getElementById('hxPaxN').textContent=nx?nx.name.replace(/\s+/g,' ').trim():'—';
+ }).catch(function(){document.getElementById('hxPaxN').textContent='—'});
 })();
 </script>
 </body>
