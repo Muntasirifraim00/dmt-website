@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Copied from Muntasirifraim00/chittagongtravelagency public/passenger-list.html (commit 165d024). Same database: changes here and there show in both places. -->
+<!-- Copied from Muntasirifraim00/chittagongtravelagency public/passenger-list.html (commit f554153). Same database: changes here and there show in both places. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -135,6 +135,55 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .plx .pl-tools{padding:10px;border-radius:18px}
  .plx .pl-tools .search input{min-height:46px;font-size:15.5px}
 }
+
+/* ---------- desktop passenger rows: two-column boarding-pass cards ---------- */
+@media(min-width:641px){
+ .plx .pl-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;perspective:none}
+ .plx .pl-c{transform:translateY(16px)}
+ .plx .pl-c.in{transform:none}
+ .plx .pl-card,.plx .pl-card::before{border-radius:20px}
+ .plx .pl-card{background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 1px 0 #e3ebf5,0 8px 22px rgba(11,36,71,.07)}
+ .plx .pl-c:hover .pl-card{box-shadow:0 1px 0 #e3ebf5,0 14px 30px rgba(11,36,71,.12);transform:translateY(-2px)}
+ .plx .pl-av,.plx .pl-bars,.plx .pl-stub small,.plx .pl-row::before,.plx .pl-eav{display:none}
+ .plx .pl-row{display:grid;grid-template-columns:60px minmax(0,1fr) 30px;align-items:center;gap:14px;padding:14px 14px 14px 14px}
+ .plx .pl-stub{order:-1;grid-column:1;grid-row:1;width:60px;height:60px;margin:0;border:0;border-radius:17px;align-self:center;justify-content:center;overflow:visible;
+  background:linear-gradient(145deg,#5aa9ff,#1f6feb 60%,#19376d);box-shadow:0 8px 18px rgba(31,111,235,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+ .plx .pl-stub::before{display:none}
+ .plx .pl-stub b{font-size:24px;color:#fff;-webkit-text-fill-color:#fff;background:none!important;letter-spacing:-.02em}
+ .plx .pl-c.f .pl-stub{background:linear-gradient(145deg,#ffc477,#ff8a1f 60%,#c2410c);box-shadow:0 8px 18px rgba(255,138,31,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+ .plx .pl-c .pl-stub::after{content:"";display:block;position:absolute;left:auto;top:auto;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--green1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 3px #fff}
+ .plx .pl-c.empty .pl-stub{background:#fff;box-shadow:inset 0 0 0 2px #c8d6e8}
+ .plx .pl-c.empty .pl-stub b{color:#8aa3c4;-webkit-text-fill-color:#8aa3c4}
+ .plx .pl-c.empty .pl-stub::after{display:none}
+ .plx .pl-c.empty .pl-row{grid-template-columns:60px minmax(0,1fr)}
+ .plx .pl-body{grid-column:2;grid-row:1;gap:7px}
+ .plx .pl-c .bnm{font-size:19px;line-height:1.2}
+ .plx .pl-c .bnm small{font-size:11px;vertical-align:.15em}
+ .plx .pl-meta{gap:6px}
+ .plx .pl-pp{height:34px;gap:8px;padding:0 4px 0 10px;border-radius:10px;border-width:1px}
+ .plx .pl-pp em{font-size:9px}
+ .plx .pl-pp code{font-size:15.5px}
+ .plx .pl-cp{width:28px;height:28px;border-radius:8px}.plx .pl-cp svg{width:15px;height:15px}
+ .plx .pl-tag{height:26px;font-size:11.5px;padding:0 9px}
+ .plx .pl-chev{display:grid!important;grid-column:3;grid-row:1}
+ .plx .pl-det{grid-template-columns:repeat(4,1fr);margin:0 14px 14px;padding:12px;border-radius:14px}
+ .plx .pl-det b{font-size:13.5px}
+ .plx .pl-add{grid-column:1/-1}
+ .plx .pl-none{grid-column:1/-1}
+ /* list view: one passenger per line, table-like */
+ .plx.pl-compact .pl-list{grid-template-columns:1fr;gap:6px}
+ .plx.pl-compact .pl-row{grid-template-columns:42px minmax(0,1fr) 26px;padding:8px 12px;gap:12px}
+ .plx.pl-compact .pl-stub{width:42px;height:42px;border-radius:12px}
+ .plx.pl-compact .pl-stub b{font-size:17px}
+ .plx.pl-compact .pl-stub::after{width:13px;height:13px;background-size:9px;right:-3px;bottom:-3px;box-shadow:0 0 0 2px #fff}
+ .plx.pl-compact .pl-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:4px 14px}
+ .plx.pl-compact .pl-c .bnm{font-size:16px}
+ .plx.pl-compact .pl-meta{flex-wrap:nowrap}
+ .plx.pl-compact .pl-pp{height:30px}.plx.pl-compact .pl-pp em{display:none}.plx.pl-compact .pl-pp code{font-size:14.5px}
+ .plx.pl-compact .pl-tag{display:inline-flex;height:24px}
+ .plx.pl-compact .pl-card,.plx.pl-compact .pl-card::before{border-radius:14px}
+}
+@media(min-width:641px) and (max-width:980px){.plx .pl-list{grid-template-columns:1fr}}
 </style>
 <style>.dmt-home{position:fixed;left:12px;bottom:12px;z-index:60;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#0b5d2e;color:#fff;font:700 14px "Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);border:2px solid #f4a900}.dmt-home:focus-visible{outline:3px solid #ffd500;outline-offset:2px}@media print{.dmt-home{display:none}}</style>
 </head>
